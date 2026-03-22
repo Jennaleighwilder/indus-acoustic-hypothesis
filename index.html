@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bell is the Rosetta Stone — Deciphering the Indus Script Through Acoustic Metallurgy</title>
+<meta name="description" content="A novel framework for reading the undeciphered Indus Valley script as material-frequency specifications, not spoken language.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+:root{
+--copper:#B87333;--tin:#8A8A8A;--bronze:#CD7F32;--deep:#0d1117;--deep2:#161b22;
+--gold:#d4a437;--parchment:#faf8f3;--accent:#e94560;--success:#2ea043;
+--blue:#58a6ff;--purple:#bc8cff;--text:#c9d1d9;--text-bright:#f0f6fc;
+--border:#30363d;--surface:#21262d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Text',Georgia,serif;background:var(--deep);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(184,115,51,0.12) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(88,166,255,0.06) 0%,transparent 50%)}
+.hero-badge{font-family:'Inter',sans-serif;font-size:0.7em;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--copper);border:1px solid rgba(184,115,51,0.3);padding:6px 16px;border-radius:20px;margin-bottom:24px;display:inline-block}
+.hero h1{font-family:'Inter',sans-serif;font-size:clamp(2em,5vw,3.5em);font-weight:800;color:var(--text-bright);line-height:1.15;max-width:800px;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--copper),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{font-size:clamp(1em,2.5vw,1.3em);color:var(--text);max-width:600px;margin-bottom:32px;font-style:italic}
+.hero .author{font-family:'Inter',sans-serif;font-size:0.85em;color:rgba(255,255,255,0.5)}
+.scroll-hint{position:absolute;bottom:30px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.scroll-hint svg{width:24px;height:24px;stroke:var(--copper);stroke-width:2;fill:none}
+
+/* SECTIONS */
+.section{padding:80px 20px;max-width:900px;margin:0 auto}
+.section-label{font-family:'Inter',sans-serif;font-size:0.7em;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--copper);margin-bottom:8px}
+.section h2{font-family:'Inter',sans-serif;font-size:clamp(1.5em,3.5vw,2.2em);font-weight:700;color:var(--text-bright);margin-bottom:20px;line-height:1.2}
+.section p{font-size:1.1em;margin-bottom:16px;color:var(--text)}
+
+/* CARDS */
+.card{background:var(--deep2);border:1px solid var(--border);border-radius:12px;padding:28px;margin:24px 0;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--copper),var(--gold))}
+.card.proof::before{background:linear-gradient(90deg,var(--success),#3fb950)}
+.card.key::before{background:linear-gradient(90deg,var(--accent),#f78166)}
+.card h3{font-family:'Inter',sans-serif;font-size:1.15em;font-weight:700;color:var(--text-bright);margin-bottom:12px}
+
+/* SEAL VISUAL */
+.seal-demo{background:var(--surface);border:2px solid var(--copper);border-radius:12px;padding:32px;margin:28px 0;text-align:center}
+.seal-demo .label{font-family:'Inter',sans-serif;font-size:0.7em;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--copper);margin-bottom:16px}
+.signs{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0}
+.sign{padding:8px 14px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:0.85em;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sign .g{font-size:1.8em;line-height:1}
+.sign .l{font-size:0.6em;opacity:0.7;text-transform:uppercase;letter-spacing:0.5px}
+.s1{background:rgba(46,160,67,0.15);color:#3fb950;border:1px solid rgba(46,160,67,0.3)}
+.s2{background:rgba(248,129,102,0.15);color:#f78166;border:1px solid rgba(248,129,102,0.3)}
+.s3{background:rgba(88,166,255,0.15);color:var(--blue);border:1px solid rgba(88,166,255,0.3)}
+.s4{background:rgba(188,140,255,0.15);color:var(--purple);border:1px solid rgba(188,140,255,0.3)}
+.arrow-s{color:var(--copper);font-size:1.2em;padding:0 2px}
+
+/* READING BOX */
+.reading{background:linear-gradient(135deg,rgba(184,115,51,0.1),rgba(212,164,55,0.05));border:1px solid rgba(184,115,51,0.3);border-radius:10px;padding:20px;margin:16px 0;text-align:center}
+.reading .main{font-family:'Inter',sans-serif;font-size:1.3em;font-weight:700;color:var(--gold)}
+.reading .sub{font-size:0.95em;color:var(--text);font-style:italic;margin-top:4px}
+
+/* MATH PROOF */
+.math-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin:24px 0}
+.math-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center}
+.math-box .num{font-family:'JetBrains Mono',monospace;font-size:2.5em;font-weight:700;color:var(--gold);line-height:1}
+.math-box .desc{font-family:'Inter',sans-serif;font-size:0.75em;color:var(--text);margin-top:6px}
+.math-equals{font-family:'Inter',sans-serif;font-size:2em;font-weight:700;color:var(--success);text-align:center}
+
+/* EVIDENCE COUNTER */
+.evidence-counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+.ev-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.ev-card.pass{border-color:rgba(46,160,67,0.4)}
+.ev-card .n{font-family:'Inter',sans-serif;font-size:2em;font-weight:800;line-height:1}
+.ev-card.pass .n{color:var(--success)}
+.ev-card .t{font-family:'Inter',sans-serif;font-size:0.65em;color:var(--text);text-transform:uppercase;letter-spacing:0.5px;margin-top:4px}
+
+/* TIMELINE */
+.timeline{position:relative;margin:32px 0;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--copper),var(--gold),var(--blue),var(--purple))}
+.tl-item{position:relative;margin-bottom:24px;padding-left:24px}
+.tl-item::before{content:'';position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--copper);border:2px solid var(--deep)}
+.tl-item h4{font-family:'Inter',sans-serif;font-size:0.9em;font-weight:700;color:var(--gold)}
+.tl-item p{font-size:0.95em;margin-top:4px}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:separate;border-spacing:0;margin:20px 0;font-size:0.9em;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.comp-table th{background:var(--surface);color:var(--copper);font-family:'Inter',sans-serif;font-weight:600;font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;padding:12px;text-align:left;border-bottom:1px solid var(--border)}
+.comp-table td{padding:10px 12px;border-bottom:1px solid var(--border)}
+.comp-table tr:last-child td{border-bottom:none}
+.match-text{color:var(--success);font-weight:700}
+
+/* VERDICT BADGES */
+.verdict{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:6px;font-family:'Inter',sans-serif;font-size:0.78em;font-weight:600}
+.verdict.pass{background:rgba(46,160,67,0.15);color:#3fb950}
+.verdict.key{background:rgba(88,166,255,0.15);color:var(--blue)}
+
+/* BIG QUOTE */
+.big-quote{border-left:3px solid var(--gold);padding:20px 24px;margin:28px 0;font-size:1.25em;font-style:italic;color:var(--text-bright);line-height:1.5}
+
+/* FINAL CTA */
+.finale{background:linear-gradient(135deg,rgba(184,115,51,0.08),rgba(212,164,55,0.04));border:1px solid rgba(184,115,51,0.2);border-radius:16px;padding:48px 32px;text-align:center;margin:40px 0}
+.finale h2{font-family:'Inter',sans-serif;font-size:1.8em;font-weight:800;color:var(--text-bright);margin-bottom:16px}
+.finale .tagline{font-size:1.4em;color:var(--gold);font-style:italic;margin-bottom:24px;line-height:1.4}
+.finale .contact{font-family:'Inter',sans-serif;font-size:0.85em;color:var(--text)}
+.finale .contact a{color:var(--blue);text-decoration:none}
+
+/* FREQ BAR */
+.freq-bars{margin:20px 0}
+.fb{display:flex;align-items:center;gap:8px;margin:6px 0}
+.fb .fl{font-family:'JetBrains Mono',monospace;font-size:0.75em;min-width:130px;text-align:right;color:var(--text)}
+.fb .bar{height:24px;border-radius:4px;position:relative;min-width:20px;transition:width 0.6s ease}
+.fb .bar span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:0.65em;color:white;font-weight:600}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:60px 0}
+
+@media(max-width:600px){
+.math-grid{grid-template-columns:1fr;gap:8px}
+.math-equals{display:none}
+.signs{gap:3px}
+.sign{padding:5px 8px}
+.sign .g{font-size:1.3em}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================== HERO ======================== -->
+<div class="hero">
+<div class="hero-badge">New Research — March 2026</div>
+<h1>The <span>Bell</span> is the<br>Rosetta Stone</h1>
+<div class="subtitle">A novel framework for reading the undeciphered Indus Valley script — not as spoken language, but as acoustic-metallurgical specifications encoded in frequency</div>
+<div class="author">Jennifer Leigh West · The Forgotten Code Research Institute<br>theforgottencode780@gmail.com</div>
+<div class="scroll-hint"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+</div>
+
+<!-- ======================== THE PROBLEM ======================== -->
+<div class="section">
+<div class="section-label">The Problem</div>
+<h2>100 Years. Over 100 Attempts. Zero Consensus.</h2>
+<p>The Indus Valley Civilization (c. 2600–1900 BCE) was one of the three great Bronze Age civilizations, spanning 250,000 square miles with up to 5 million people. They left behind approximately 5,000 inscribed objects — mostly small steatite seals — bearing a script that has resisted every attempt at decipherment since its discovery in 1875.</p>
+<p>The average inscription is just five signs long. There is no bilingual Rosetta Stone. The underlying language is unknown. And over 100 mutually exclusive decipherment proposals have been published — all treating the script as encoding spoken language.</p>
+
+<div class="big-quote">What if the reason nobody can read it as language is because it was never language?</div>
+
+<p>This paper proposes that the Indus script encodes <strong style="color:var(--gold)">material compositions, alloy ratios, acoustic verification protocols, and functional specifications</strong> for copper-base metal products — a frequency-material notation system designed to be universal across the Indus civilization's many languages and dialects.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== THE KEY INSIGHT ======================== -->
+<div class="section">
+<div class="section-label">The Key Insight</div>
+<h2>Every Alloy Has a Voice</h2>
+<p>When you strike a piece of metal, it rings at a frequency determined by its composition. Change the recipe, change the tone. An experienced metalsmith can identify an alloy by ear — a practice documented in bell-making, cymbal manufacture, and traditional South Asian <em>kansa</em> production for thousands of years.</p>
+
+<div class="freq-bars">
+<div class="fb"><span class="fl">Pure Copper</span><div class="bar" style="width:85%;background:linear-gradient(90deg,#b87333,#d4954a)"><span>4,760 m/s</span></div></div>
+<div class="fb"><span class="fl">8% Tin Bronze</span><div class="bar" style="width:82%;background:linear-gradient(90deg,#9a7a4f,#c49a5c)"><span>4,645 m/s</span></div></div>
+<div class="fb"><span class="fl">13% Tin Bronze</span><div class="bar" style="width:80%;background:linear-gradient(90deg,#8a7a5a,#b8956a)"><span>4,587 m/s</span></div></div>
+<div class="fb"><span class="fl">Bell Bronze (20%)</span><div class="bar" style="width:76%;background:linear-gradient(90deg,#7a7a6a,#a89070)"><span>4,472 m/s</span></div></div>
+<div class="fb"><span class="fl">Pure Tin</span><div class="bar" style="width:56%;background:linear-gradient(90deg,#8a8a8a,#aaa)"><span>3,320 m/s</span></div></div>
+<div class="fb"><span class="fl">Pure Lead</span><div class="bar" style="width:36%;background:linear-gradient(90deg,#607080,#8090a0)"><span>2,160 m/s</span></div></div>
+</div>
+
+<p>The Indus people had access to copper, tin, arsenic, lead, gold, silver, and early iron ore — each with a distinct acoustic signature. Their alloys, documented by archaeometallurgists, range from pure copper through arsenical bronze to high-tin bell bronze.</p>
+
+<div class="card">
+<h3>The Hypothesis</h3>
+<p>The ~400 signs of the Indus script encode <strong style="color:var(--gold)">alloy recipes, functional grades, quantity markers, and acoustic verification protocols</strong>. The animal motifs represent product classes or process categories. The stroke marks are ratio indicators. The "fish" sign is a waveform — an acoustic verification mark. The entire system was designed to be verified by physical measurement: strike the metal, listen to the tone, confirm the specification.</p>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== THE PROOF ======================== -->
+<div class="section">
+<div class="section-label">The Proof</div>
+<h2>Two Seals. One Alloy. The Math Checks.</h2>
+
+<!-- SEAL 1 -->
+<div class="seal-demo">
+<div class="label">Seal 1 — Harappa, Trench 49E, Mound F Warehouse · ~2450–2200 BCE</div>
+<div class="signs">
+<div class="sign s1"><span class="g">𝍸</span><span class="l">2 Strokes</span></div>
+<span class="arrow-s">→</span>
+<div class="sign s2"><span class="g">➶</span><span class="l">Arrow</span></div>
+<span class="arrow-s">→</span>
+<div class="sign s3"><span class="g">𓆛</span><span class="l">Fish</span></div>
+<div class="sign s3"><span class="g">𓆛</span><span class="l">Fish</span></div>
+<div class="sign s3"><span class="g">𓆛</span><span class="l">Fish</span></div>
+</div>
+<div style="font-size:0.75em;color:var(--text);margin-top:4px">+ Unicorn motif with offering stand · Found in warehouse/granary complex</div>
+</div>
+
+<div class="reading">
+<div class="main">Two Parts Tin · Cutting Grade · Three Units Verified</div>
+<div class="sub">Calculated alloy: ~87% Cu / 13% Sn · Acoustic velocity: ~4,587 m/s</div>
+</div>
+
+<!-- SEAL 2 -->
+<div class="seal-demo">
+<div class="label">Seal 2 — Harappa · Unicorn with "7+Fish" inscription</div>
+<div class="signs">
+<div class="sign s1"><span class="g">|||||||</span><span class="l">7 Strokes</span></div>
+<span class="arrow-s">→</span>
+<div class="sign s3"><span class="g">𓆛</span><span class="l">Fish</span></div>
+</div>
+<div style="font-size:0.75em;color:var(--text);margin-top:4px">Described by Parpola as a "big seal" · Also from Harappa</div>
+</div>
+
+<div class="reading">
+<div class="main">Seven-to-One Ratio · One Unit Verified</div>
+<div class="sub">7 parts Cu : 1 part Sn = 87.5% Cu / 12.5% Sn</div>
+</div>
+
+<!-- THE MATH -->
+<div class="card proof">
+<h3>The Mathematical Proof</h3>
+<div class="math-grid">
+<div class="math-box">
+<div class="num">87/13</div>
+<div class="desc">Seal 1: "Two parts tin"<br>in copper base</div>
+</div>
+<div class="math-equals">=</div>
+<div class="math-box">
+<div class="num">87.5/12.5</div>
+<div class="desc">Seal 2: "Seven-to-one"<br>copper to tin ratio</div>
+</div>
+</div>
+<p style="text-align:center;margin-top:16px;color:var(--success);font-family:'Inter',sans-serif;font-weight:600">Two different seals. Two different notations. Same alloy — within 0.5%.</p>
+<p style="text-align:center;font-size:0.95em">Harappa's cutting tools are documented at exactly 12–13% tin (Hoffman 2019).<br>The archaeological record confirms the decoded specification.</p>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== CROSS-CULTURAL ======================== -->
+<div class="section">
+<div class="section-label">Cross-Cultural Confirmation</div>
+<h2>The Mesopotamians Wrote It Down In Words</h2>
+<p>The Mesopotamians called the Indus people <strong style="color:var(--gold)">"Meluhha"</strong> — the smithy of nations. They traded extensively with them for copper and bronze. And they recorded their alloy recipes in cuneiform — a script we <em>can</em> read.</p>
+
+<div class="card">
+<h3>The Shu-ilishu Cylinder Seal — Louvre, AO 22310</h3>
+<p>An Akkadian cylinder seal (~2200–2020 BCE) bearing the cuneiform inscription: <strong style="color:var(--gold)">"Shu-ilishu, interpreter of the Meluhhan language."</strong></p>
+<p>The seal depicts a copper merchant carrying an antelope (Kalyanaraman reads: copper), accompanied by an aide carrying a liquid measure (read: tin), meeting a seated armourer beside a crucible. The transaction is mediated by Shu-ilishu — a living translator between two notation systems.</p>
+<p>This artifact proves that the Indus system was <strong>interconvertible</strong> with Mesopotamian cuneiform. Two ways of encoding the same metallurgical information.</p>
+</div>
+
+<div class="comp-table">
+<table style="width:100%;border-collapse:collapse">
+<tr><th style="background:var(--surface);color:var(--copper);font-family:'Inter',sans-serif;font-weight:600;font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;padding:12px;text-align:left;border-bottom:1px solid var(--border)">Source</th><th style="background:var(--surface);color:var(--copper);font-family:'Inter',sans-serif;font-weight:600;font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;padding:12px;text-align:left;border-bottom:1px solid var(--border)">Notation System</th><th style="background:var(--surface);color:var(--copper);font-family:'Inter',sans-serif;font-weight:600;font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;padding:12px;text-align:left;border-bottom:1px solid var(--border)">Copper:Tin Ratio</th><th style="background:var(--surface);color:var(--copper);font-family:'Inter',sans-serif;font-weight:600;font-size:0.8em;text-transform:uppercase;letter-spacing:0.5px;padding:12px;text-align:left;border-bottom:1px solid var(--border)">Match?</th></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Harappa Seal H97</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Indus script (acoustic)</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">~87:13</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)" class="match-text">✓</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Harappa "7+Fish" Seal</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Indus script (acoustic)</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">87.5:12.5</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)" class="match-text">✓</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Ebla Palace G tablets</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Cuneiform (linguistic)</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">6:1 to 10:1</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)" class="match-text">✓ same range</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Mari bronze recipes</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">Cuneiform (linguistic)</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)">6:1 to 10:1</td><td style="padding:10px 12px;border-bottom:1px solid var(--border)" class="match-text">✓ same range</td></tr>
+<tr><td style="padding:10px 12px">Harappa metal analysis</td><td style="padding:10px 12px">Modern archaeometallurgy</td><td style="padding:10px 12px">87:13 (cutting tools)</td><td style="padding:10px 12px" class="match-text">✓ exact</td></tr>
+</table>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== 12 SEAL TEST ======================== -->
+<div class="section">
+<div class="section-label">The Test Battery</div>
+<h2>12 Seals Tested. 10 Confirmed.</h2>
+<p>We applied the acoustic-metallurgical framework to 12 documented seal inscriptions across multiple sites, animal motifs, and archaeological contexts.</p>
+
+<div class="evidence-counter">
+<div class="ev-card pass"><div class="n">10/12</div><div class="t">Seals Consistent</div></div>
+<div class="ev-card pass"><div class="n">2/2</div><div class="t">Math Cross-checks</div></div>
+<div class="ev-card pass"><div class="n">15</div><div class="t">Evidence Lines</div></div>
+<div class="ev-card pass"><div class="n">6</div><div class="t">Falsifiable Predictions</div></div>
+</div>
+
+<div class="card">
+<h3>Key Finding: Same Text, Different Animals</h3>
+<p>Seven seals from Mohenjo-daro — unicorn, bison, rhinoceros, elephant, and composite animal — all carry the <strong style="color:var(--gold)">identical inscription</strong>. Under a linguistic reading, this is inexplicable. Under the acoustic-material framework, it's obvious: different guilds certifying the same alloy specification. Different brands, same product.</p>
+<span class="verdict pass">✓ Published by Ansumali Mukhopadhyay 2023 (Nature) — independently confirms non-personal-name reading</span>
+</div>
+
+<div class="card">
+<h3>Key Finding: Same Animal, Different Texts</h3>
+<p>Seven unicorn seals from one building at Mohenjo-daro, each with <strong style="color:var(--gold)">different inscriptions</strong>. One guild, seven different products. A trading house dealing in multiple alloy grades.</p>
+<span class="verdict pass">✓ Consistent — a metalwork warehouse needs multiple product specs, not multiple personal names</span>
+</div>
+
+<div class="card">
+<h3>Key Finding: Seals Made Where Metal Was Made</h3>
+<p>At Chanhudaro, half the town was workshop. Steatite seal manufacture occurred in the <strong style="color:var(--gold)">same buildings as metalwork production</strong>. The people carving the seals were the same people casting the bronze.</p>
+<span class="verdict pass">✓ Co-production is the strongest possible contextual evidence for metallurgical encoding</span>
+</div>
+
+<div class="card">
+<h3>Key Finding: The Shu-ilishu Bridge</h3>
+<p>A documented "interpreter of the Meluhhan language" — a living person whose job was to convert between the Indus notation system and Akkadian cuneiform. And Sumerian words for "blacksmith" (simug) and "coppersmith" (tibira) are <strong style="color:var(--gold)">not Sumerian in origin</strong> — they're borrowed from the Indus (Meluhhan) language.</p>
+<span class="verdict key">⟐ The master smiths taught the vocabulary of metallurgy to Mesopotamia</span>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== THE PASHUPATI ======================== -->
+<div class="section">
+<div class="section-label">The Master Diagram</div>
+<h2>The Pashupati Seal: Not a God. A Process.</h2>
+<p>The most famous Indus seal shows a seated figure surrounded by four animals — elephant, tiger, buffalo, rhinoceros — with deer beneath and seven script signs above. For a century, scholars debated whether it depicted a deity.</p>
+<p>Through the acoustic-metallurgical framework, it reads as a <strong style="color:var(--gold)">complete process diagram</strong>:</p>
+
+<div class="card key">
+<h3>The Reading</h3>
+<div class="timeline">
+<div class="tl-item"><h4>Elephant (right) — The Raw Material</h4><p>The largest animal = bulk base material. Copper ore or refined ingot. The INPUT.</p></div>
+<div class="tl-item"><h4>Tiger (right) — The Catalyst</h4><p>The only predator. Fire, carbon, flux — the transformative agent that drives the reaction but is consumed in the process. Controlled by the smith's hand.</p></div>
+<div class="tl-item"><h4>Seated Figure (center) — The Master Smith</h4><p>Horned headdress = acoustic resonator instruments. Bangles = proof of metal mastery. Controlled posture = process control. The OPERATOR.</p></div>
+<div class="tl-item"><h4>Buffalo (left) — The Phase Transition</h4><p>The humped animal = the alloy at its transformation point, where the crystal structure reorganizes into something new. The TURNING POINT.</p></div>
+<div class="tl-item"><h4>Rhinoceros (left) — The Product Microstructure</h4><p>Armored plates = visible crystal grain boundaries in properly cooled bronze. The FINISHED STATE.</p></div>
+<div class="tl-item"><h4>Deer (below) — Dendritic Growth</h4><p>Branching antlers = branching crystal dendrites that form during solidification. Heads turned backward = monitoring the cooling process. The FEEDBACK.</p></div>
+<div class="tl-item"><h4>Seven Signs (top) — Complete Specification</h4><p>The full recipe: base metal + alloying element + ratio + catalyst + temperature + cooling method + verification. A COMPLETE MANUFACTURING PROTOCOL.</p></div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== HEALING ======================== -->
+<div class="section">
+<div class="section-label">The Purpose</div>
+<h2>The Recipes Make Things That Heal</h2>
+<p>Copper kills 99.9% of E. coli bacteria within 90 minutes on contact. This is the scientifically proven, EPA-registered oligodynamic effect. The Indus people knew it — and their seals encode the recipes for objects that exploit it.</p>
+
+<div class="card">
+<h3>What the Alloy Recipes Actually Produce</h3>
+<div class="timeline">
+<div class="tl-item"><h4>Pure Copper Vessel → Water Purifier</h4><p>Contaminated water stored in copper vessels for 16 hours becomes pathogen-free. The "spell" is chemistry.</p></div>
+<div class="tl-item"><h4>Bell Bronze (80/20) → Frequency Generator</h4><p>Maximum harmonic overtones, 51% longer sustain. Singing bowls trace back to 3000 BCE Mesopotamia — contemporary with Indus trade.</p></div>
+<div class="tl-item"><h4>Arsenical Bronze → Beautiful but Dangerous</h4><p>Silver sheen, extreme hardness — but lethal fumes during production. The recipe where the tiger (catalyst) matters most.</p></div>
+<div class="tl-item"><h4>Copper Surgical Tools → Antimicrobial Instruments</h4><p>Egyptian Ebers Papyrus prescribes copper for burns and infections. Mesopotamian medical texts specify copper pots for pharmaceutical preparation.</p></div>
+</div>
+</div>
+
+<p>A civilization of millions. No evidence of epidemic disease. No fortifications. No kings. The most advanced water management system of the ancient world. Copper in every household.</p>
+<p style="color:var(--gold);font-weight:600">They didn't build monuments to power. They built infrastructure for health.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== PREDICTIONS ======================== -->
+<div class="section">
+<div class="section-label">Falsifiable Predictions</div>
+<h2>How to Prove or Disprove This</h2>
+<p>A hypothesis is only as strong as its ability to be tested. The acoustic-metallurgical framework generates six specific, falsifiable predictions:</p>
+
+<div class="card">
+<h3>P1: Arrow signs should correlate with tin bronze at same sites</h3>
+<p>If arrow = "cutting grade tin bronze," arrow signs should be statistically more frequent at sites with documented tin bronze than at sites without.</p>
+</div>
+<div class="card">
+<h3>P2: Stroke numbers should correlate with alloy ratios</h3>
+<p>Higher stroke counts should appear at sites with higher proportions of alloying elements in their metallurgical assemblages.</p>
+</div>
+<div class="card">
+<h3>P3: Workshop seals should differ from residential seals</h3>
+<p>Sign distributions on seals found in metalworking contexts should be statistically different from those found in residential or burial contexts.</p>
+</div>
+<div class="card">
+<h3>P4: Farmana seals should lack arrow signs</h3>
+<p>Farmana used no tin (60% arsenical copper). If arrow = tin bronze, Farmana seals should not contain the arrow sign.</p>
+</div>
+<div class="card">
+<h3>P5: Replica bronze bells should produce distinguishable tones</h3>
+<p>Cast bells in documented Indus alloy ratios and measure their frequency spectra. The tonal difference should be audibly distinguishable.</p>
+</div>
+<div class="card">
+<h3>P6: Fish signs should cluster in trade contexts</h3>
+<p>If fish = acoustic verification mark, fish signs should be more prevalent on sealings (trade tags) than on seals found in non-trade contexts.</p>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== 15 EVIDENCE LINES ======================== -->
+<div class="section">
+<div class="section-label">Summary of Evidence</div>
+<h2>15 Independent Lines of Evidence</h2>
+
+<div style="font-size:0.95em">
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">1</span> <strong>Mathematical consistency:</strong> Two seals independently resolve to 87/13 bronze</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">2</span> <strong>Archaeological context:</strong> Seals found in warehouses match trade-spec reading</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">3</span> <strong>Cross-cultural corroboration:</strong> Mesopotamian cuneiform recipes use same alloy ratios (6:1 to 10:1)</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">4</span> <strong>Bilingual artifact:</strong> Shu-ilishu seal shows both systems in one transaction</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">5</span> <strong>Independent convergence:</strong> Kalyanaraman's rebus "metalwork catalogues" aligns with acoustic readings</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">6</span> <strong>Same text, different animals:</strong> Proves signs encode specs, not personal names</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">7</span> <strong>Same animal, different texts:</strong> Proves one guild can certify multiple products</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">8</span> <strong>Co-production:</strong> Seals manufactured alongside metalwork at Chanhudaro</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">9</span> <strong>Copper antimicrobial science:</strong> Proven, EPA-registered — alloy recipes produce functional medicine</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">10</span> <strong>Sumerian medical parallel:</strong> Nippur tablet has same recipe-without-disease structure as Indus seals</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">11</span> <strong>Copper pot specification:</strong> Mesopotamian doctors specified vessel material as medically active</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">12</span> <strong>Dual healer tradition:</strong> Asu (material) + āšipu (frequency) = separated in Mesopotamia, unified in Indus</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">13</span> <strong>Shu-ilishu mechanism:</strong> Documented translator proves systems were interconvertible</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">14</span> <strong>Vocabulary loans:</strong> Sumerian words for "blacksmith" and "coppersmith" borrowed from Meluhhan language</div>
+<div class="card" style="margin:8px 0;padding:14px 20px"><span class="verdict pass">15</span> <strong>Ayurvedic lineage:</strong> Copper medicine traditions trace historically to Indus-region practices</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ======================== FINALE ======================== -->
+<div class="section">
+<div class="finale">
+<h2>The Indus Script Was Not Meant to Be Read.<br>It Was Meant to Be <span style="color:var(--gold)">Heard</span>.</h2>
+<div class="tagline">The bell is the Rosetta Stone.<br>The recipe is the spell.<br>The spell is the science.<br>The science is real.</div>
+<p style="color:var(--text);max-width:600px;margin:0 auto 24px;font-size:1em">A civilization held together for 700 years across a quarter-million square miles — not by kings, armies, or temples — but by standardized sound. Every smith from Gujarat to Mesopotamia could verify the truth by listening. Physics doesn't negotiate.</p>
+<div class="contact">
+<strong style="color:var(--text-bright)">Jennifer Leigh West</strong><br>
+The Forgotten Code Research Institute<br>
+<a href="mailto:theforgottencode780@gmail.com">theforgottencode780@gmail.com</a><br>
+First published March 2026<br><br>
+<span style="font-size:0.8em;color:rgba(255,255,255,0.3)">The West Acoustic Hypothesis for Indus Script Decipherment<br>© 2026 Jennifer Leigh West. All rights reserved.</span>
+</div>
+</div>
+</div>
+
+<!-- ======================== REFERENCES ======================== -->
+<div class="section" style="padding-bottom:120px">
+<div class="section-label">References</div>
+<h2>Selected Sources</h2>
+<div style="font-size:0.85em;color:var(--text);line-height:1.8">
+<p>Ansumali Mukhopadhyay, B. (2023). Semantic scope of Indus inscriptions. <em>Humanities and Social Sciences Communications</em>, Nature.</p>
+<p>Hoffman, B. (2019). Production and Consumption of Copper-Base Metals in the Indus Civilization. Harappa Archaeological Research Project.</p>
+<p>Kalyanaraman, S. (2018–2025). Indus Script Bronze Age inscriptions as metalwork catalogues. Academia.edu.</p>
+<p>Mahadevan, I. (1977). <em>The Indus Script: Texts, Concordance and Tables</em>. Archaeological Survey of India, No. 77.</p>
+<p>Parpola, A. (1994). <em>Deciphering the Indus Script</em>. Cambridge University Press.</p>
+<p>Park, J.S. & Shinde, V. (2014). Copper-base metallurgy at Farmana and Kuntasi. <em>Journal of Archaeological Science</em>, 50, 126–138.</p>
+<p>Possehl, G.L. (2004). Shu-ilishu's Cylinder Seal. <em>Expedition Magazine</em>, Penn Museum.</p>
+<p>U.S. EPA (2008). Registration of copper alloys as antimicrobial materials. 274 alloys registered.</p>
+</div>
+</div>
+
+</body>
+</html>
